@@ -1,41 +1,81 @@
-# Which Solana programs check signatures themselves?
+# solana-signature-checks
 
-Most Solana programs never look at a signature. They ask the runtime whether an account signed and trust the answer. A smaller group verifies signatures in its own code: oracle receivers, bridges, venues that accept orders or prices signed off chain.
+A static scan of the most used programs on Solana mainnet for signature
+verification done inside the program, as opposed to by the runtime.
 
-This repo lists the programs in that group among the 300 most used on mainnet. We found 21, and 2 more that might be. Scan date: 2026-12-05.
+Scan date: 2026-12-05. Programs scanned: 310. Programs that verify signatures
+themselves: 21, plus 2 unclear.
 
-```mermaid
-flowchart LR
-    W[Wallet signs the transaction] --> R[Runtime verifies the signature]
-    R -->|"is_signer = true"| A[Most programs]
-    O[Oracle, guardian set or market maker signs a message off chain] -->|"signature arrives as instruction data"| B[Program verifies it in its own code]
+- [Background](#background)
+- [Results](#results)
+- [Detection](#detection)
+- [Reproducing](#reproducing)
+- [Data files](#data-files)
+- [Limitations](#limitations)
+- [Corrections](#corrections)
+
+## Background
+
+Most Solana programs never see a signature. The runtime verifies the
+transaction signatures and the program reads `is_signer` on an account. A
+smaller group verifies signatures in its own code: oracle receivers, bridges,
+and venues that accept prices or orders signed off chain.
+
+```
+wallet signs transaction ──▶ runtime verifies ──▶ program reads is_signer
+
+off-chain signer signs message ──▶ signature passed as instruction data
+                               ──▶ program verifies it (precompile or syscall)
 ```
 
-The top path is what a protocol level change to signatures can replace. The bottom path is written into each program, and it is what this scan looks for.
+The first path can be changed at the protocol level. The second is written
+into each program.
 
-[Result](#result) · [How to read the tables](#reading-the-tables) · [How the scan works](#how-the-scan-works) · [Limits](#limits) · [Corrections](#corrections)
+This distinction matters for the post-quantum migration. The
+[PQ key registry draft](https://github.com/solana-program/pq-key-registry/pull/1)
+(open, not merged) has a wallet commit to post-quantum keys. After a restart,
+patched validators are expected to accept a post-quantum signature and treat
+that wallet as a signer, which in the draft's words "covers SOL, token
+accounts, stake and every other authority at once". The validator side is
+outside the draft's scope and may change.
 
-## Why it matters now
+A program that verifies a signature itself is not reached by that step.
+Anza's [post](https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era)
+names this exception:
 
-Solana's post-quantum plan starts with a key registry ([draft spec](https://github.com/solana-program/pq-key-registry/pull/1), not merged yet). A wallet commits to post-quantum keys today. After a restart, patched validators are expected to accept a post-quantum signature and treat that wallet as a signer. In the draft's words this "covers SOL, token accounts, stake and every other authority at once". The validator side is outside the draft's scope, so details may change.
+> The exception is programs that check signatures themselves, such as
+> bridges, which will need their own upgrade path. We are still working
+> through which programs and features are affected.
 
-A program that verifies a signature itself is not covered by that step. Its check stays the same when a wallet registers. Anza's [post](https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era) names the exception ("programs that check signatures themselves, such as bridges, which will need their own upgrade path") and adds: "We are still working through which programs and features are affected."
+This repository is one input to that question. It makes no claim that any
+curve is broken or that any program listed here is unsafe today.
 
-This list is one input to that question. It does not claim that any curve is broken or that any program below is unsafe today.
+## Results
 
-## Result
+Targets are the top 300 programs by share of successful transactions in a
+sample of 60 blocks, plus a few added by hand.
 
-310 programs scanned: the top 300 by share of successful transactions in a 60 block sample, plus a few added by hand.
-
-| | Programs |
+| Class | Programs |
 |---|---|
-| Verify Ed25519 signatures through the precompile | 9 |
-| Verify secp256k1 signatures (recover syscall or precompile) | 13 |
-| Verify secp256r1 signatures | 0 confirmed |
-| Unclear: embed all three precompile ids | 2 |
-| Curve maths with no signer key (BN254, Ristretto) | 6 |
+| Ed25519, through the precompile | 9 |
+| secp256k1, through the recover syscall or the precompile | 13 |
+| secp256r1 | 0 confirmed |
+| Unclear, all three precompile ids embedded | 2 |
+| Curve arithmetic with no signer key (BN254, Ristretto) | 6 |
 
-One program is in both of the first two rows, so 21 distinct programs check signatures themselves, and 2 more might.
+Pyth Lazer is in both of the first two rows, so the first two rows are 21
+distinct programs.
+
+Columns:
+
+- `Rank`: position in the traffic sample. A rough order from one day.
+- `Found`: what the scan saw in the binary.
+- `Read`: `source` if we read the public source and the call is what it
+  appears to be, `binary` if we followed the call in the deployed binary
+  because no source is public, empty if the row is a static hit and nothing
+  more.
+- `unnamed`: the program could not be named with confidence. Names come from
+  embedded security.txt, verified builds and public IDLs.
 
 ### secp256k1
 
@@ -97,56 +137,108 @@ Proof verification or ciphertext arithmetic. There is no key to register, so the
 
 The two Light programs were added by hand and have no rank.
 
-## Reading the tables
+### Notes on the rows we read
 
-- **Rank** is the position in the traffic sample. It is a rough order from one day, not a measurement.
-- **Found** is what the scan saw in the binary.
-- **Read** says whether someone looked further. "source" means we read the public source and the call is what it appears to be. "binary" means we followed the call in the deployed binary because no source is public. Empty means the row is a static hit and nothing more.
-- **unnamed** means we could not name the program with confidence. Names come from embedded security.txt, verified builds and public IDLs, and are listed with their source in `program-labels-2026-12-05.csv`.
-
-What we saw in the rows we read:
-
-- Pyth Solana Receiver verifies Wormhole guardian signatures with the recover syscall.
-- Wormhole Core Bridge checks guardian signatures through the secp256k1 precompile and the instructions sysvar.
-- Jupiter v6 has one call to the recover syscall, placed after a keccak hash, and exposes a `route_with_attestation` instruction. We did not work out who signs the attestation.
-- Token-2022 uses the Ristretto syscalls for confidential transfer ciphertexts, not for signatures.
+- Pyth Solana Receiver verifies Wormhole guardian signatures with
+  `sol_secp256k1_recover`.
+- Wormhole Core Bridge checks guardian signatures through the secp256k1
+  precompile and the instructions sysvar. It has no syscall hit and is found
+  only by the embedded precompile id.
+- Jupiter v6 has one call to `sol_secp256k1_recover`, placed after a keccak
+  hash, and exposes a `route_with_attestation` instruction. We did not work
+  out who signs the attestation.
+- Token-2022 uses the Ristretto syscalls for confidential transfer
+  ciphertexts, not for signatures.
 - Light verifies Groth16 proofs and Poseidon hash chains.
 
-## How the scan works
+## Detection
 
-`top_programs.py` samples recent blocks and counts which programs appear in successful transactions, at the top level and in inner instructions.
+`program_scan.py` downloads each program's executable with `getAccountInfo`
+(following the program data account for the upgradeable loader) and looks for
+two kinds of evidence.
 
-`program_scan.py` downloads each program's executable over RPC and looks for two things:
+Syscalls. A match is either the name in the string table (older toolchains)
+or a `call` instruction (opcode `0x85`) whose immediate is the murmur3 hash of
+the name (newer toolchains).
 
-1. Syscalls. By name in the string table (older toolchains), and by the murmur3 hash of the name used as the target of a call instruction (newer toolchains).
-2. The 32 byte ids of the three signature precompiles and of the instructions sysvar, either whole or split into four 64 bit immediates, which is how a compiler usually inlines an address comparison.
+| Syscall | Hash | Class |
+|---|---|---|
+| `sol_secp256k1_recover` | `0x17e40350` | secp256k1 |
+| `sol_alt_bn128_group_op` | `0xae0c318b` | BN254 |
+| `sol_alt_bn128_compression` | `0x334fd5ed` | BN254 |
+| `sol_poseidon` | `0xc4947c21` | BN254 |
+| `sol_curve_group_op` | `0xdd1c41a6` | Ristretto |
+| `sol_curve_multiscalar_mul` | `0x60a40880` | Ristretto |
 
-`build_findings.py` joins the scan, the ranks and the names into `findings-2026-12-05.csv`.
+Program ids. A match is the 32 bytes whole, or split into four 64 bit load
+immediates, which is how the compiler usually inlines an address comparison.
 
-Python standard library only. Nothing to install.
+| Id | Class |
+|---|---|
+| `Ed25519SigVerify111111111111111111111111111` | Ed25519 |
+| `KeccakSecp256k11111111111111111111111111111` | secp256k1 |
+| `Secp256r1SigVerify1111111111111111111111111` | secp256r1 |
+| `Sysvar1nstructions1111111111111111111111111` | supporting evidence |
+
+`sol_curve_validate_point`, `sol_keccak256` and `sol_big_mod_exp` are
+recorded in the raw scan but not used for classification. In the programs we
+read, the first two were PDA derivation and hashing.
+
+## Reproducing
+
+Python 3, standard library only.
 
 ```
-export SCAN_RPC=<your mainnet rpc>
-python3 top_programs.py > top-programs.csv
-python3 program_scan.py targets-top300.txt > program-scan.csv
+export SCAN_RPC=<mainnet rpc url>
+
+# 1. rank programs from a block sample
+python3 top_programs.py 60 250 300 > top-programs-2026-12-05.csv
+
+# 2. scan the targets (lines of: program,<label>,<address>)
+python3 program_scan.py targets-top300.txt > program-scan-top300-2026-12-05.csv
+
+# 3. join scan, ranks and names
 python3 build_findings.py
 ```
 
-## Limits
+`targets-top300.txt` is the ranked list from step 1 in the target format, with
+the hand-added programs appended. A new sample will give a different tail, so
+expect the lower ranks to move.
 
-- Static only. A hit shows the code is in the binary, not that it runs on every path. Rows with an empty Read column are unchecked.
-- It misses programs that have a signature checked through a CPI into another program, for example into Pyth or Wormhole. The real number of affected programs is higher than this list.
-- It misses verifiers written in plain SBF with no syscall.
-- `sol_curve_validate_point` and keccak on its own are left out on purpose. In the programs we read they were PDA derivation and hashing.
-- A hash match is four bytes plus an opcode, so a rare false positive is possible.
-- 60 blocks from one day. A program that is busy on other days can be missing.
+## Data files
+
+| File | Contents |
+|---|---|
+| `findings-2026-12-05.csv` | One row per classified program: rank, address, name, class, evidence |
+| `program-scan-top300-2026-12-05.csv` | Raw scan, one row per target. `n` = syscall name found, `h` = hash call found, `x` = id found whole, `i` = id found as immediates |
+| `top-programs-2026-12-05.csv` | Traffic sample: transactions and share per program |
+| `program-labels-2026-12-05.csv` | Program names with source and confidence |
+| `targets-top300.txt` | Scan input |
+
+## Limitations
+
+- Static only. A hit shows the code is in the binary, not that it is
+  reachable or runs on every path. Rows with an empty `Read` column are
+  unchecked.
+- Programs that have a signature checked through a CPI into another program,
+  for example into a Pyth or Wormhole program, are not detected. The real
+  number of dependent programs is higher than this list.
+- Verifiers written in plain SBF with no syscall are not detected.
+- A hash match is four bytes plus an opcode. A rare false positive is
+  possible.
+- The sample is 60 blocks from one day. A program that is busy on other days
+  can be missing.
 
 ## Corrections
 
-If your program is listed and the finding is wrong, or it is missing and should be here, open an issue with a link to the source. We will fix the table.
+If a program is listed and the finding is wrong, or it is missing and should
+be listed, open an issue with a link to the source.
 
-## Credits
+## Acknowledgements
 
-Research and scans by [Akca Network](https://akca.network). Mythos 5.2 helped to write the scripts and this text. Every number above comes from the CSV files in this repo.
+Research and scans by [Akca Network](https://akca.network). Mythos 5.2 helped
+to write the scripts and this text.
 
-MIT licence.
+## License
+
+[MIT](LICENSE)
