@@ -1,0 +1,140 @@
+address,name,project,category,source,confidence
+ComputeBudget111111111111111111111111111111,Compute Budget,Solana (native),infrastructure,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+11111111111111111111111111111111,System Program,Solana (native),infrastructure,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA,SPL Token,Solana Program Library,token-program,"https://verify.osec.io/status/TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (verified, solana-program/token)",high
+TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb,SPL Token-2022,Solana Program Library,token-program,program-names-2026-12-05.csv (security.txt in binary),high
+ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL,Associated Token Account,Solana Program Library,infrastructure,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih,Phoenix Eternal (perpetual futures exchange),Phoenix / Ellipsis Labs,perps,program-names-2026-12-05.csv (security.txt in binary); on-chain Program Metadata IDL/security account (mainnet RPC),high
+pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ,Pump Fees (pump_fees),Pump.fun,launchpad,on-chain Anchor IDL account (mainnet RPC); https://github.com/pump-fun/pump-public-docs,high
+pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA,PumpSwap AMM (pump_amm),Pump.fun,dex-amm,on-chain Anchor IDL account (mainnet RPC); https://github.com/pump-fun/pump-public-docs; https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P,Pump.fun bonding curve (pump),Pump.fun,launchpad,on-chain Anchor IDL account (mainnet RPC); https://github.com/pump-fun/pump-public-docs; https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+ojh19ojaKduoJZuaJADhcVGp4xt1TcdAvZmpVsCorch,Scorch,Scorch,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi,BisonFi,BisonFi,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label; https://orbmarkets.io/address/BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi/history (page title),medium
+whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc,Orca Whirlpool,Orca,dex-amm,program-names-2026-12-05.csv (security.txt in binary); on-chain Anchor IDL account (mainnet RPC),high
+CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK,Raydium CLMM,Raydium,dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://docs.raydium.io/raydium/protocol/developers/addresses,high
+JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4,Jupiter Aggregator v6,Jupiter,aggregator,"on-chain Anchor IDL account (mainnet RPC) (description ""Jupiter aggregator program""); targets-top300.txt",high
+LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo,Meteora DLMM (lb_clmm),Meteora,dex-amm,on-chain Anchor IDL account (mainnet RPC); https://lite-api.jup.ag/swap/v1/program-id-to-label; targets-top300.txt,high
+cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG,Meteora DAMM v2 (cp_amm),Meteora,dex-amm,on-chain Anchor IDL account (mainnet RPC); https://lite-api.jup.ag/swap/v1/program-id-to-label; targets-top300.txt,high
+metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s,Metaplex Token Metadata,Metaplex,nft,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+9H6tua7jkLhdm3w8BvgpTn5LZNU7g4ZynDmCiNN3q6Rp,HumidiFi,HumidiFi (security.txt project url temporal.xyz),dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr,SPL Memo v2,Solana Program Library,infrastructure,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e,Pump Mayhem Mode program,Pump.fun,launchpad,https://pump.fun/docs/mayhem-mode; authority-scan-top300-2026-12-05.csv (shared upgrade authority),high
+FW6zUqn4iKRaeopwwhwsquTY6ABWLLgjxtrC3VPnaWBf,WhaleStreet,WhaleStreet,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+HBVw6bZtcCaezhcBrmfyXBSBRWCdv72271xQ4GPvms2z,Obsidian AMM,Polaris (polarislab.xyz),dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH,DFlow Aggregator (swap_orchestrator),DFlow,aggregator,"on-chain Anchor IDL account (mainnet RPC) (description ""DFlow Aggregator program"")",high
+675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8,Raydium AMM v4,Raydium,dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://docs.raydium.io/raydium/protocol/developers/addresses,high
+tickUcsEQegChaAuo9VYQQztB4ZGApY6ZT4FkULWY6N,"market_tick (""Sub-slot market tick Solana program"")",unknown,infrastructure,on-chain Program Metadata IDL/security account (mainnet RPC),medium
+HpNfyc2Saw7RKkQd8nEL4khUcuPhQ7WwY1B2qjx8jxFq,PancakeSwap CLMM (Solana),PancakeSwap,dex-amm,program-names-2026-12-05.csv (security.txt in binary); on-chain Anchor IDL account (mainnet RPC); https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+MNFSTqtC93rEfYHB6hF82sKdZpUDFWkViLByLd1k1Ms,Manifest (order book),Manifest (manifest.trade),dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://verify.osec.io/status/MNFSTqtC93rEfYHB6hF82sKdZpUDFWkViLByLd1k1Ms (verified),high
+DRVSpZ2YUYYKgZP8XtLhAGtT1zYSCKzeHfb4DgRnrgqD,Deriverse,Deriverse,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+riptK81hDxhe5pW5jSzSM9iRA8azgEgLJ4dXkPtBS7j,Riptide AMM,Riptide (riptide.so),dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+QuaNtZsgYRe5Z9Bk4LZ4cTD9tbkVoyCNf1R2BN9bBDv,Quantum,Quantum,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD,Kamino Lend,Kamino,lending,program-names-2026-12-05.csv (security.txt in binary); https://verify.osec.io/status/KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD (verified),high
+L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95,Lighthouse (assertion program),Lighthouse (Jac0xb),infrastructure,program-names-2026-12-05.csv (security.txt in binary); https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+2DNbzPochEcyCcWMbL4d9S3u9QqQEj5bbe6cSZFvKsbh,BisonFi Predict,BisonFi,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label; authority-scan-top300-2026-12-05.csv (shared upgrade authority),medium
+FLiNTXPwppyoJabCoxc2uiiRygAHpmMXajiDXo2Ub1z,Flint,Flint,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr,Kamino Farms,Kamino,staking,program-names-2026-12-05.csv (security.txt in binary); https://verify.osec.io/status/FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr (verified),high
+pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt,Pyth Lazer / Pyth Pro Solana contract,Pyth,oracle,https://docs.pyth.network/price-feeds/contract-addresses/solana; on-chain Anchor IDL account (mainnet RPC),high
+B72M6nyCLFgWiJtAN4naUTminMiTmyGcEqQHXwVeRdht,BinaryFi,BinaryFi,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C,Raydium CPMM (cp-swap),Raydium,dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://docs.raydium.io/raydium/protocol/developers/addresses,high
+HADRoNbLovyqhCsocfYQYB7QdfCAAinN9HTePvBCVDQ8,Hadron,Hadron (hadron-fi),dex-amm,on-chain Program Metadata IDL/security account (mainnet RPC); https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+SAGE2HAwep459SNq61LHvjxPk4pLPEJLoMETef7f7EE,Star Atlas SAGE (on-chain game),Star Atlas,nft,https://build.staratlas.com/dev-resources/mainnet-program-ids; on-chain Anchor IDL account (mainnet RPC),high
+FD1amxhTsDpwzoVX41dxp2ygAESURV2zdUACzxM1Dfw9,Coinflow (coinflow),Coinflow,payments,on-chain Anchor IDL account (mainnet RPC),medium
+HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ,Kamino Scope (price oracle aggregator),Kamino,oracle,"https://verify.osec.io/status/HFn8GnPADiny6XqUoWE8uRPPxb29ikn4yTuPa9MF2fWJ (verified, Kamino-Finance/scope); on-chain Anchor IDL account (mainnet RPC)",high
+phDEVv4w6BcfkLrLNeXr8HhhgQxnxziVGXpGPcaadMf,Phoenix Eternal (second deployment),Phoenix / Ellipsis Labs,perps,program-names-2026-12-05.csv (security.txt in binary); on-chain Program Metadata IDL/security account (mainnet RPC),high
+Archer8kgiavM61GyusMzaaS2ft5sALtNsD1HxkUPMhy,Archer Exchange,Archer (archer.exchange),dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU,Kipseli,Kipseli,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label; https://orbmarkets.io/address/3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU/history (page title),medium
+Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB,Meteora Dynamic AMM (DAMM v1),Meteora,dex-amm,on-chain Anchor IDL account (mainnet RPC); https://lite-api.jup.ag/swap/v1/program-id-to-label; authority-scan-top300-2026-12-05.csv (shared upgrade authority),high
+24Uqj9JCLxUeoC3hGfh5W3s9FM9uCHDS2SG3LYwBpyTi,Meteora Dynamic Vault,Meteora,lending,https://docs.meteora.ag/developer-guides/dynamic-vault; on-chain Anchor IDL account (mainnet RPC),high
+yoLovHV5eT4DNPMG2Bu1NLmq8nVygEAPrNT1Rx6vWFA,winning (IDL name; leveraged positions with liquidation),unknown,perps,on-chain Program Metadata IDL/security account (mainnet RPC),medium
+goonuddtQRrWqqn5nFyczVKaie28f3kDkHWkHtURSLE,GoonFi V2,GoonFi,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+Gt9S41PtjR58CbG9JhJ3J6vxesqrNAswbWYbLNTMZA3c,Chainlink Data Streams Verifier,Chainlink,oracle,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts; https://docs.chain.link/data-streams/tutorials/solana-onchain-report-verification; on-chain Anchor IDL account (mainnet RPC),high
+dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN,Meteora Dynamic Bonding Curve,Meteora,launchpad,on-chain Anchor IDL account (mainnet RPC); https://lite-api.jup.ag/swap/v1/program-id-to-label; authority-scan-top300-2026-12-05.csv (shared upgrade authority),high
+Ed25519SigVerify111111111111111111111111111,Ed25519 signature verify precompile,Solana (native),infrastructure,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+proVF4pMXVaYqmy4NjniPh4pqKNfMmsihgd4wdkCX3u,OKX DEX Router,OKX,aggregator,"on-chain Anchor IDL account (mainnet RPC) (IDL name ""OKX: DEX Router"")",high
+SV2EYYJyRz2YhfXwXnhNAevDEui5Q6yrfyo13WtupPF,SolFi V2,SolFi,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu,Jupiter Perpetuals,Jupiter,perps,program-names-2026-12-05.csv (security.txt in binary); on-chain Anchor IDL account (mainnet RPC),high
+Cargo2VNTPPTi9c1vq1Jw5d3BWUNr18MjRtSupAghKEk,Star Atlas Cargo,Star Atlas,nft,https://build.staratlas.com/dev-resources/mainnet-program-ids; on-chain Anchor IDL account (mainnet RPC),high
+2G71FYychcDbuNvMmVcFzU8J9N3giFvgp3a5PS2LmgZm,"Tempest (self-described ""propAMM"")",Tempest,dex-amm,on-chain Program Metadata IDL/security account (mainnet RPC),medium
+REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2,Byreal CLMM,Byreal,dex-amm,program-names-2026-12-05.csv (security.txt in binary); on-chain Anchor IDL account (mainnet RPC); https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+MantRCCmk1RtTuLQZfJ7KVQhECoUsavXdhzQdWfd3QY,Phoenix Manticore,Phoenix / Ellipsis Labs,perps,program-names-2026-12-05.csv (security.txt in binary),high
+Point2iBvz7j5TMVef8nEgpmz4pDr7tU7v3RjAfkQbM,Star Atlas Points,Star Atlas,infrastructure,https://build.staratlas.com/dev-resources/mainnet-program-ids; on-chain Anchor IDL account (mainnet RPC),high
+MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA,marginfi v2,marginfi,lending,program-names-2026-12-05.csv (security.txt in binary); on-chain Anchor IDL account (mainnet RPC),high
+Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo,GMX-Solana Store,GMX-Solana (gmsol),perps,program-names-2026-12-05.csv (security.txt in binary); https://verify.osec.io/status/Gmso1uvJnLbawvw7yezdfCDcPydwW2s2iqG3w6MDucLo (verified),high
+ZERor4xhbUycZ6gb9ntrhqscUcZmAbQDjEAtCf4hbZY,ZeroFi,ZeroFi,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+BPFLoaderUpgradeab1e11111111111111111111111,BPF Upgradeable Loader,Solana (native),infrastructure,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+HDw2E7P8X1SkCyjvoGsfBGAVUutKcj874bXjHrpVYrVL,Wormhole receiver (Pyth Core Compatible deployment; wormhole_core_bridge_solana),Pyth,oracle,https://docs.pyth.network/price-feeds/contract-addresses/solana; on-chain Anchor IDL account (mainnet RPC),high
+jupeiUmn818Jg1ekPURTpr4mFo29p46vygyykFJ3wZC,Jupiter Lend Liquidity,Jupiter,lending,program-names-2026-12-05.csv (security.txt in binary); https://developers.jup.ag/docs/lend/program-addresses,high
+DEXYosS6oEGvk8uCDayvwEZz4qEyDJRf9nFgYCaqPMTm,1DEX,1DEX,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n,Meteora DLMM Pro (dlmm_pro),Meteora,dex-amm,on-chain Program Metadata IDL/security account (mainnet RPC); https://lite-api.jup.ag/swap/v1/program-id-to-label; authority-scan-top300-2026-12-05.csv (shared upgrade authority),high
+DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e,Doves oracle (doves),Jupiter (inferred: same upgrade authority as Jupiter Perps),oracle,on-chain Anchor IDL account (mainnet RPC); authority-scan-top300-2026-12-05.csv (shared upgrade authority),medium
+9W959DqEETiGZocYWCQPaJ6sBmUzgfxXfqGeTEdp3aQP,Orca Token Swap V2,Orca,dex-amm,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts; https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+9VX8EKBg6vM6tA68xaDsPkbrx26XConZjkQmhVApUptc,TaurusFi,TaurusFi,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+pyt2F414BA6dPttK6RddPZUdHfapoBN24GL5wbrPCou,Pyth Price Feed / push oracle (Core Compatible),Pyth,oracle,https://docs.pyth.network/price-feeds/contract-addresses/solana; on-chain Anchor IDL account (mainnet RPC),high
+jupgfSgfuAXv4B6R2Uxu85Z1qdzgju79s6MfZekN6XS,Jupiter Flashloan,Jupiter,lending,https://developers.jup.ag/docs/lend/program-addresses,high
+ARmavNtb6xs7SpH3geahw434fwTrVw5BSvJf36CAbWKB,Imperial Armada,Imperial (imperial.space),unknown,program-names-2026-12-05.csv (security.txt in binary),high
+AddressLookupTab1e1111111111111111111111111,Address Lookup Table,Solana (native),infrastructure,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+Send9wszHjEiS3hwKcPeSLsPRu5Gb62iCrJEcG4Mq3b,"phantom_transfer_program (""Solana gasless repayment program"")",Phantom (per IDL name),payments,on-chain Program Metadata IDL/security account (mainnet RPC),medium
+EZiUb6ydWpR3ciizBTJ1J36KCqLyPKVjh4yZEJbs5Uno,Hawksight Index Yield Farming Extension,Hawksight,staking,program-names-2026-12-05.csv (security.txt in binary),high
+FqGg2Y1FNxMiGd51Q6UETixQWkF5fB92MysbYogRJb3P,Hawksight Index Yield Farming,Hawksight,staking,program-names-2026-12-05.csv (security.txt in binary),high
+vELoC1audYbSYVRXn1vPaV8Axoa9oU6BYmNGZZBDZ1P,velocity (IDL name; Drift-style perps program),Drift? (inferred: same upgrade authority as Drift v2),perps,on-chain Program Metadata IDL/security account (mainnet RPC); authority-scan-top300-2026-12-05.csv (shared upgrade authority),medium
+Memo4c2pN8afCj432Lb7RMVKi9PbQnnW7ewFFaV3oAH,SPL Memo (v4.0.0),Solana Program Library,infrastructure,"on-chain Program Metadata IDL/security account (mainnet RPC); https://verify.osec.io/status/Memo4c2pN8afCj432Lb7RMVKi9PbQnnW7ewFFaV3oAH (verified, solana-program/memo)",high
+CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d,Metaplex Core (mpl-core),Metaplex,nft,program-names-2026-12-05.csv (security.txt in binary),high
+So1endDq2YkqhipRh3WViPa8hdiSpxWy6z3Z6tMCpAo,Solend / Save lending,Solend (Save),lending,"https://verify.osec.io/status/So1endDq2YkqhipRh3WViPa8hdiSpxWy6z3Z6tMCpAo (repo claim solendprotocol/solana-program-library, not verified)",medium
+LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj,Raydium LaunchLab,Raydium,launchpad,https://docs.raydium.io/raydium/protocol/developers/addresses; on-chain Anchor IDL account (mainnet RPC),high
+MERLuDFBMmsHnsBPZw2sDQZHvXFMwp8EdjudcU2HKky,Mercurial Stable Swap,Mercurial (now Meteora; upgrade authority shared with Jupiter v6),dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label; authority-scan-top300-2026-12-05.csv (shared upgrade authority),medium
+rec2HHDDnjLfj4kE7VyEtFA1HPGQLK33259532cRyHp,Pyth Solana Receiver (Core Compatible),Pyth,oracle,https://docs.pyth.network/price-feeds/contract-addresses/solana; on-chain Anchor IDL account (mainnet RPC),high
+SSwpkEEcbUqx4vtoEByFjSkhKdCT862DNVb52nZg1UZ,Saber Stable Swap,Saber,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+Memo1UhkJRfHyvLMcVucJwxXeuD728EqVDDwQDxFMNo,SPL Memo v1,Solana Program Library,infrastructure,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+M2mx93ekt1fmXSVkTrUL9xVFHkmME8HTUi5Cyc5aF7K,Magic Eden v2 marketplace (m2),Magic Eden (per IDL name m2),nft,on-chain Anchor IDL account (mainnet RPC),medium
+HDwcJBJXjL9FpJ7UBsYBtaDjsBUhuLCUYoz3zr8SWWaQ,Wormhole receiver (Pyth Core; wormhole_core_bridge_solana),Pyth,oracle,https://docs.pyth.network/price-feeds/contract-addresses/solana; on-chain Anchor IDL account (mainnet RPC),high
+61DFfeTKM7trxYcPQCM78bJ794ddZprZpAwAnLiwTpYH,Jupiter RFQ Order Engine (JupiterZ),Jupiter,aggregator,https://developers.jup.ag/docs/swap/routing/rfq/v1/settlement; on-chain Anchor IDL account (mainnet RPC),high
+99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2,Relay Depository (relay_depository),Relay,bridge,"on-chain Anchor IDL account (mainnet RPC) (description ""Relay depository program"")",medium
+SwaPpA9LAaLfeLi3a68M4DjnLqgtticKg6CnyNwgAC8,SPL Token Swap,Solana Program Library,dex-amm,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts; https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+vo1tWgqZMjG61Z2T9qUaMYKqZ75CYzMuaZ2LZP1n7HV,vault (IDL name),Stabble? (inferred: same upgrade authority as Stabble swap programs),dex-amm,on-chain Anchor IDL account (mainnet RPC); authority-scan-top300-2026-12-05.csv (shared upgrade authority),medium
+ordrP2Uu1aSDkUYY3gkukTcVRWSth7YaK5nXsdzRNm4,ordr.trade,ordr.trade,unknown,program-names-2026-12-05.csv (security.txt in binary),high
+pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT,Pyth Price Feed / push oracle (Core),Pyth,oracle,https://docs.pyth.network/price-feeds/contract-addresses/solana; on-chain Anchor IDL account (mainnet RPC),high
+mineWsRs2Rmw2jPMkVbgAbDjV1E23yQ8TEodaX3iza4,Godl,Godl (godl.supply),unknown,program-names-2026-12-05.csv (security.txt in binary); https://verify.osec.io/status/mineWsRs2Rmw2jPMkVbgAbDjV1E23yQ8TEodaX3iza4 (verified),high
+SKRskrmtL83pcL4YqLWt6iPefDqwXQWHSw9S9vz94BZ,SKR Staking,Solana Mobile,staking,https://docs.solanamobile.com/solana-mobile-stack/skr; on-chain Anchor IDL account (mainnet RPC),high
+worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth,Wormhole Core Bridge,Wormhole,bridge,https://wormhole.com/docs/reference/contract-addresses/; https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+EtZMZM22ViKMo4r5y4Anovs3wKQ2owUmDpjygnMMcdEX,Wormhole Post Message (emission) Shim,Wormhole,bridge,"https://wormhole.com/docs/products/messaging/concepts/solana-shim; https://verify.osec.io/status/EtZMZM22ViKMo4r5y4Anovs3wKQ2owUmDpjygnMMcdEX (verified, wormhole-foundation/wormhole)",high
+satRushGBRY2vgapeTAkoxz26vL2cYqyPi6CnBj7Tco,satrush (IDL name),unknown,unknown,on-chain Program Metadata IDL/security account (mainnet RPC),medium
+rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ,Pyth Solana Receiver (Core),Pyth,oracle,https://docs.pyth.network/price-feeds/contract-addresses/solana; on-chain Anchor IDL account (mainnet RPC),high
+wMNFSTkir3HgyZTsB7uqu3i7FA73grFCptPXgrZjksL,Manifest wrapper,Manifest (manifest.trade),dex-amm,program-names-2026-12-05.csv (security.txt in binary),high
+TCMPhJdwDryooaGtiocG1u3xcYbRpiJzb283XfCZsDp,Tensor Marketplace (tcomp),Tensor,nft,on-chain Anchor IDL account (mainnet RPC); https://orbmarkets.io/address/TCMPhJdwDryooaGtiocG1u3xcYbRpiJzb283XfCZsDp/history (page title),medium
+MeTrBidKyzaFKNj6YQxLVPQpU86d95XnTPBypgMzkt8,"metricPool (self-described ""private mainnet beta liquidity pool program"")",unknown (private),dex-amm,on-chain Program Metadata IDL/security account (mainnet RPC),medium
+Stake11111111111111111111111111111111111111,Stake Program,Solana (core),staking,program-names-2026-12-05.csv (security.txt in binary); https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY,Metaplex Bubblegum,Metaplex,nft,program-names-2026-12-05.csv (security.txt in binary); on-chain Anchor IDL account (mainnet RPC),high
+AMM55ShdkoGRB5jVYPjWziwk8m5MpwyDgsMWHaMSQWH6,Aldrin AMM,Aldrin,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+jupZ4m2GqUCJ5iueMfzQf8khFfH31d4XAQt3RzCT9Vd,Jupiter Lend AMM,Jupiter,dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://developers.jup.ag/docs/lend/program-addresses,high
+HYEXCHtHkBagdStcJCp3xbbb9B7sdMdWXFNj6mdsG4hn,Hylo Exchange,Hylo,dex-amm,"on-chain Anchor IDL account (mainnet RPC) (description ""Hylo Exchange Program""); https://lite-api.jup.ag/swap/v1/program-id-to-label",high
+jupnw4B6Eqs7ft6rxpzYLJZYSnrpRgPcr589n5Kv4oc,Jupiter Lend Oracle,Jupiter,oracle,program-names-2026-12-05.csv (security.txt in binary); https://developers.jup.ag/docs/lend/program-addresses,high
+CcmRKTuZCGJBWQwMHvDYApBRvSZNHqGJXkznqpDTSQUr,"marketplace (IDL name; ""A marketplace for NFTs"")",unknown,nft,on-chain Anchor IDL account (mainnet RPC),medium
+J51H4gevuj9sLwp2qvRQMs4fBvZHWebEVeNhdUdPNR1K,tail.trade,tail.trade,perps,program-names-2026-12-05.csv (security.txt in binary); on-chain Anchor IDL account (mainnet RPC),high
+Dooar9JkhdZ7J3LHN3A7YCuoGRUggXhQaG4kijfLGU2j,StepN DOOAR swap,StepN,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+swapNyd8XiQwJ6ianp9snpu4brUqFxadzvHebnAXjJZ,Stabble Stable Swap,Stabble,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label; on-chain Anchor IDL account (mainnet RPC),high
+SSwapUtytfBdBn1b9NUGG6foMVPtcWgpRU32HToDUZr,Saros AMM,Saros,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+mmm3XBJg5gk8XJxEKBvdgptZz6SgK4tXvn36sodowMc,Magic Eden MMM pools (mmm),Magic Eden (per IDL name; same upgrade authority as m2),nft,on-chain Anchor IDL account (mainnet RPC); authority-scan-top300-2026-12-05.csv (shared upgrade authority),medium
+routeUGWgWzqBWFcrCfv8tritsqukccJPu3q5GPP3xS,Raydium AMM Routing,Raydium,aggregator,https://docs.raydium.io/raydium/protocol/developers/addresses,high
+mayan34VedncxdK2XobtvWFDXQASUTBXhUVzt2kKgny,Mayan Swift,Mayan,bridge,https://docs.mayan.finance/architecture/swift; on-chain Anchor IDL account (mainnet RPC),high
+NUMERUNsFCP3kuNmWZuXtm1AaQCPj9uw6Guv2Ekoi5P,Perena Numeraire,Perena,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label; on-chain Anchor IDL account (mainnet RPC),high
+haqqqMGN35ehCftXca3KWxJFXTBcWTWeNHNtUHLGQdh,HAQQ Studios (IDL name; trade/route instructions),HAQQ Studios (per IDL name),aggregator,on-chain Program Metadata IDL/security account (mainnet RPC),medium
+BSwp6bEBihVLdqJRKGgzjcGLHkcTuzmSo1TQkHepzH8p,BonkSwap,BonkSwap,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label; on-chain Anchor IDL account (mainnet RPC),high
+DjVE6JNiYqPL2QXyCUUh8rNjHrbz9hXHNYt99MQ59qw1,Orca Token Swap V1,Orca,dex-amm,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts; https://lite-api.jup.ag/swap/v1/program-id-to-label,high
+FLUXubRmkEi2q6K3Y9kBPg9248ggaZVsoSFhtJHSrm1X,FluxBeam,FluxBeam,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label,medium
+swapFpHZwjELNnjvThjajtiVmkz3yPQEHjLtka2fwHW,Stabble Weighted Swap,Stabble,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label; on-chain Anchor IDL account (mainnet RPC),high
+CRAFT2RPXPJWCEix4WpJST3E7NLf79GTqZUL75wngXo5,Star Atlas Crafting,Star Atlas,nft,https://build.staratlas.com/dev-resources/mainnet-program-ids; on-chain Anchor IDL account (mainnet RPC),high
+G3z6yQqLP1q2JqFqEwND6rTX3vsnzzr3Vv16pMoSdkcx,crash_game (IDL name; betting game),unknown,unknown,on-chain Anchor IDL account (mainnet RPC),medium
+xmmd8PBrmgA7jh64rXUZxzLDyhCvujaAR1jFCpeX9ae,Carbium xMM price program,Carbium (xmm.carbium.sh),dex-amm,program-names-2026-12-05.csv (security.txt in binary); on-chain Program Metadata IDL/security account (mainnet RPC),high
+FRMiX94PWHbndvySq8xyRx185GvPeggUeKaLmZgVdd4,Fermi v1,Fermi (fermi.trade),dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://verify.osec.io/status/FRMiX94PWHbndvySq8xyRx185GvPeggUeKaLmZgVdd4 (verified),high
+Gswppe6ERWKpUTXvRPfXdzHhiCyJvLadVvXGfdpBqcE1,Guacswap,Guacamole,dex-amm,https://lite-api.jup.ag/swap/v1/program-id-to-label; on-chain Anchor IDL account (mainnet RPC),high
+dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH,Drift v2,Drift,perps,https://verify.osec.io/status/dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH (drift-labs/protocol-v2); on-chain Anchor IDL account (mainnet RPC); targets-top300.txt,high
+PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY,Phoenix V1 (order book),Phoenix / Ellipsis Labs,dex-amm,program-names-2026-12-05.csv (security.txt in binary); https://verify.osec.io/status/PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY (verified),high
+MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD,Marinade Liquid Staking,Marinade,staking,program-names-2026-12-05.csv (security.txt in binary); https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy,SPL Stake Pool,Solana Program Library,staking,program-names-2026-12-05.csv (security.txt in binary); https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+FsJ3A3u2vn5cTVofAjvy6y5kwABJAqYWpe4975bi2epH,Pyth oracle (legacy price accounts),Pyth,oracle,targets-top300.txt; authority-scan-top300-2026-12-05.csv (shared upgrade authority),medium
+wormDTUJ6AWPNvk59vGQbDvGJmqbDTdgWgAqcLBCgUb,Wormhole Token Bridge,Wormhole,bridge,https://wormhole.com/docs/reference/contract-addresses/; https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf,Squads Multisig v4,Squads,wallet-smart-account,program-names-2026-12-05.csv (security.txt in binary); on-chain Anchor IDL account (mainnet RPC),high
+SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7,Light System Program (ZK Compression),Light Protocol,privacy-zk,program-names-2026-12-05.csv (security.txt in binary); https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
+cTokenmWW8bLPjZEBAUgYy3zKxQZW6VKi7bqNFEVv3m,Light Compressed Token,Light Protocol,privacy-zk,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts; on-chain Anchor IDL account (mainnet RPC),high
+Vote111111111111111111111111111111111111111,Vote Program,Solana (native),infrastructure,https://github.com/solana-foundation/explorer/blob/master/app/utils/programs.ts,high
