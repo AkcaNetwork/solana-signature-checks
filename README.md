@@ -2,7 +2,18 @@
 
 Most Solana programs never look at a signature. They ask the runtime whether an account signed and trust the answer. A smaller group verifies signatures in its own code: oracle receivers, bridges, venues that accept orders or prices signed off chain.
 
-This repo lists the programs in that group among the 300 most used on mainnet. Scan date: 2026-12-05.
+This repo lists the programs in that group among the 300 most used on mainnet. We found 21, and 2 more that might be. Scan date: 2026-12-05.
+
+```mermaid
+flowchart LR
+    W[Wallet signs the transaction] --> R[Runtime verifies the signature]
+    R -->|"is_signer = true"| A[Most programs]
+    O[Oracle, guardian set or market maker signs a message off chain] -->|"signature arrives as instruction data"| B[Program verifies it in its own code]
+```
+
+The top path is what a protocol level change to signatures can replace. The bottom path is written into each program, and it is what this scan looks for.
+
+[Result](#result) · [How to read the tables](#reading-the-tables) · [How the scan works](#how-the-scan-works) · [Limits](#limits) · [Corrections](#corrections)
 
 ## Why it matters now
 
@@ -32,19 +43,19 @@ Signatures from keys that live outside Solana, such as Wormhole guardians or EVM
 
 | Rank | Program | Address | Found | Read |
 |---|---|---|---|---|
-| 12 | BisonFi | `BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi` | recover syscall | |
-| 15 | Jupiter Aggregator v6 | `JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4` | recover syscall | binary |
-| 59 | Pyth Lazer | `pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt` | recover syscall | |
-| 77 | Chainlink Data Streams Verifier | `Gt9S41PtjR58CbG9JhJ3J6vxesqrNAswbWYbLNTMZA3c` | recover syscall | |
-| 82 | SolFi V2 | `SV2EYYJyRz2YhfXwXnhNAevDEui5Q6yrfyo13WtupPF` | recover syscall | |
-| 107 | Wormhole receiver (Pyth deployment) | `HDw2E7P8X1SkCyjvoGsfBGAVUutKcj874bXjHrpVYrVL` | recover syscall, precompile id | |
-| 114 | Doves oracle | `DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e` | recover syscall | |
-| 152 | Pyth Solana Receiver | `rec2HHDDnjLfj4kE7VyEtFA1HPGQLK33259532cRyHp` | recover syscall | |
-| 170 | Wormhole receiver (Pyth deployment) | `HDwcJBJXjL9FpJ7UBsYBtaDjsBUhuLCUYoz3zr8SWWaQ` | recover syscall, precompile id | |
-| 193 | Wormhole Core Bridge | `worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth` | precompile id | source |
-| 194 | unnamed | `dahPEoZGXfyV58JqqH85okdHmpN8U2q8owgPUXSCPxe` | recover syscall | |
-| 206 | Pyth Solana Receiver | `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ` | recover syscall | source |
-| 248 | Mayan Swift | `mayan34VedncxdK2XobtvWFDXQASUTBXhUVzt2kKgny` | recover syscall | |
+| 12 | BisonFi | [`BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi`](https://explorer.solana.com/address/BiSoNHVpsVZW2F7rx2eQ59yQwKxzU5NvBcmKshCSUypi) | recover syscall | |
+| 15 | Jupiter Aggregator v6 | [`JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4`](https://explorer.solana.com/address/JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4) | recover syscall | binary |
+| 59 | Pyth Lazer | [`pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt`](https://explorer.solana.com/address/pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt) | recover syscall | |
+| 77 | Chainlink Data Streams Verifier | [`Gt9S41PtjR58CbG9JhJ3J6vxesqrNAswbWYbLNTMZA3c`](https://explorer.solana.com/address/Gt9S41PtjR58CbG9JhJ3J6vxesqrNAswbWYbLNTMZA3c) | recover syscall | |
+| 82 | SolFi V2 | [`SV2EYYJyRz2YhfXwXnhNAevDEui5Q6yrfyo13WtupPF`](https://explorer.solana.com/address/SV2EYYJyRz2YhfXwXnhNAevDEui5Q6yrfyo13WtupPF) | recover syscall | |
+| 107 | Wormhole receiver (Pyth deployment) | [`HDw2E7P8X1SkCyjvoGsfBGAVUutKcj874bXjHrpVYrVL`](https://explorer.solana.com/address/HDw2E7P8X1SkCyjvoGsfBGAVUutKcj874bXjHrpVYrVL) | recover syscall, precompile id | |
+| 114 | Doves oracle | [`DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e`](https://explorer.solana.com/address/DoVEsk76QybCEHQGzkvYPWLQu9gzNoZZZt3TPiL597e) | recover syscall | |
+| 152 | Pyth Solana Receiver | [`rec2HHDDnjLfj4kE7VyEtFA1HPGQLK33259532cRyHp`](https://explorer.solana.com/address/rec2HHDDnjLfj4kE7VyEtFA1HPGQLK33259532cRyHp) | recover syscall | |
+| 170 | Wormhole receiver (Pyth deployment) | [`HDwcJBJXjL9FpJ7UBsYBtaDjsBUhuLCUYoz3zr8SWWaQ`](https://explorer.solana.com/address/HDwcJBJXjL9FpJ7UBsYBtaDjsBUhuLCUYoz3zr8SWWaQ) | recover syscall, precompile id | |
+| 193 | Wormhole Core Bridge | [`worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth`](https://explorer.solana.com/address/worm2ZoG2kUd4vFXhvjh93UUH596ayRfgQ2MgjNMTth) | precompile id | source |
+| 194 | unnamed | [`dahPEoZGXfyV58JqqH85okdHmpN8U2q8owgPUXSCPxe`](https://explorer.solana.com/address/dahPEoZGXfyV58JqqH85okdHmpN8U2q8owgPUXSCPxe) | recover syscall | |
+| 206 | Pyth Solana Receiver | [`rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ`](https://explorer.solana.com/address/rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ) | recover syscall | source |
+| 248 | Mayan Swift | [`mayan34VedncxdK2XobtvWFDXQASUTBXhUVzt2kKgny`](https://explorer.solana.com/address/mayan34VedncxdK2XobtvWFDXQASUTBXhUVzt2kKgny) | recover syscall | |
 
 ### Ed25519
 
@@ -52,15 +63,15 @@ The program reads an Ed25519 verification from the instructions sysvar. Typical 
 
 | Rank | Program | Address | Found | Read |
 |---|---|---|---|---|
-| 59 | Pyth Lazer | `pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt` | precompile id, sysvar id | |
-| 72 | Kipseli | `3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU` | precompile id, sysvar id | |
-| 127 | Imperial Armada | `ARmavNtb6xs7SpH3geahw434fwTrVw5BSvJf36CAbWKB` | precompile id, sysvar id | |
-| 142 | velocity (IDL name) | `vELoC1audYbSYVRXn1vPaV8Axoa9oU6BYmNGZZBDZ1P` | precompile id, sysvar id | |
-| 175 | Relay Depository | `99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2` | precompile id, sysvar id | |
-| 198 | unnamed | `3vyr9DRfMZb2KvUQdnps7YG3PY38XdguLBQaJ2DFkSxk` | precompile id, sysvar id | |
-| 228 | tail.trade | `J51H4gevuj9sLwp2qvRQMs4fBvZHWebEVeNhdUdPNR1K` | precompile id, sysvar id | |
-| 235 | unnamed | `Eeb1VmcMeYEfjaDsnbqdnVK4NKvwTafm2EKfx3hJVF6N` | precompile id, sysvar id | |
-| 282 | Fermi v1 | `FRMiX94PWHbndvySq8xyRx185GvPeggUeKaLmZgVdd4` | precompile id, sysvar id | |
+| 59 | Pyth Lazer | [`pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt`](https://explorer.solana.com/address/pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt) | precompile id, sysvar id | |
+| 72 | Kipseli | [`3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU`](https://explorer.solana.com/address/3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU) | precompile id, sysvar id | |
+| 127 | Imperial Armada | [`ARmavNtb6xs7SpH3geahw434fwTrVw5BSvJf36CAbWKB`](https://explorer.solana.com/address/ARmavNtb6xs7SpH3geahw434fwTrVw5BSvJf36CAbWKB) | precompile id, sysvar id | |
+| 142 | velocity (IDL name) | [`vELoC1audYbSYVRXn1vPaV8Axoa9oU6BYmNGZZBDZ1P`](https://explorer.solana.com/address/vELoC1audYbSYVRXn1vPaV8Axoa9oU6BYmNGZZBDZ1P) | precompile id, sysvar id | |
+| 175 | Relay Depository | [`99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2`](https://explorer.solana.com/address/99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2) | precompile id, sysvar id | |
+| 198 | unnamed | [`3vyr9DRfMZb2KvUQdnps7YG3PY38XdguLBQaJ2DFkSxk`](https://explorer.solana.com/address/3vyr9DRfMZb2KvUQdnps7YG3PY38XdguLBQaJ2DFkSxk) | precompile id, sysvar id | |
+| 228 | tail.trade | [`J51H4gevuj9sLwp2qvRQMs4fBvZHWebEVeNhdUdPNR1K`](https://explorer.solana.com/address/J51H4gevuj9sLwp2qvRQMs4fBvZHWebEVeNhdUdPNR1K) | precompile id, sysvar id | |
+| 235 | unnamed | [`Eeb1VmcMeYEfjaDsnbqdnVK4NKvwTafm2EKfx3hJVF6N`](https://explorer.solana.com/address/Eeb1VmcMeYEfjaDsnbqdnVK4NKvwTafm2EKfx3hJVF6N) | precompile id, sysvar id | |
+| 282 | Fermi v1 | [`FRMiX94PWHbndvySq8xyRx185GvPeggUeKaLmZgVdd4`](https://explorer.solana.com/address/FRMiX94PWHbndvySq8xyRx185GvPeggUeKaLmZgVdd4) | precompile id, sysvar id | |
 
 ### Unclear
 
@@ -68,8 +79,8 @@ These two embed the ids of all three signature precompiles as whole 32 byte cons
 
 | Rank | Program | Address |
 |---|---|---|
-| 31 | Obsidian AMM | `HBVw6bZtcCaezhcBrmfyXBSBRWCdv72271xQ4GPvms2z` |
-| 292 | unnamed | `DGorC5Qec95tSBse4iLjdwi99tNHgCqsNPv5zJJdNZ5v` |
+| 31 | Obsidian AMM | [`HBVw6bZtcCaezhcBrmfyXBSBRWCdv72271xQ4GPvms2z`](https://explorer.solana.com/address/HBVw6bZtcCaezhcBrmfyXBSBRWCdv72271xQ4GPvms2z) |
+| 292 | unnamed | [`DGorC5Qec95tSBse4iLjdwi99tNHgCqsNPv5zJJdNZ5v`](https://explorer.solana.com/address/DGorC5Qec95tSBse4iLjdwi99tNHgCqsNPv5zJJdNZ5v) |
 
 ### Curve maths with no signer key
 
@@ -77,12 +88,12 @@ Proof verification or ciphertext arithmetic. There is no key to register, so the
 
 | Rank | Program | Address | Found | Read |
 |---|---|---|---|---|
-| 4 | SPL Token-2022 | `TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb` | Ristretto group ops | source |
-| 32 | DFlow Aggregator | `DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH` | Ristretto group ops | |
-| 100 | ZeroFi | `ZERor4xhbUycZ6gb9ntrhqscUcZmAbQDjEAtCf4hbZY` | Ristretto multiscalar mul | |
-| 132 | unnamed | `T1TANpTeScyeqVzzgNViGDNrkQ6qHz9KrSBS4aNXvGT` | Ristretto multiscalar mul | |
-| | Light System Program | `SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7` | BN254 group ops, Poseidon | source |
-| | Light Compressed Token | `cTokenmWW8bLPjZEBAUgYy3zKxQZW6VKi7bqNFEVv3m` | Poseidon | |
+| 4 | SPL Token-2022 | [`TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`](https://explorer.solana.com/address/TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb) | Ristretto group ops | source |
+| 32 | DFlow Aggregator | [`DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH`](https://explorer.solana.com/address/DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH) | Ristretto group ops | |
+| 100 | ZeroFi | [`ZERor4xhbUycZ6gb9ntrhqscUcZmAbQDjEAtCf4hbZY`](https://explorer.solana.com/address/ZERor4xhbUycZ6gb9ntrhqscUcZmAbQDjEAtCf4hbZY) | Ristretto multiscalar mul | |
+| 132 | unnamed | [`T1TANpTeScyeqVzzgNViGDNrkQ6qHz9KrSBS4aNXvGT`](https://explorer.solana.com/address/T1TANpTeScyeqVzzgNViGDNrkQ6qHz9KrSBS4aNXvGT) | Ristretto multiscalar mul | |
+| | Light System Program | [`SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7`](https://explorer.solana.com/address/SySTEM1eSU2p4BGQfQpimFEWWSC1XDFeun3Nqzz3rT7) | BN254 group ops, Poseidon | source |
+| | Light Compressed Token | [`cTokenmWW8bLPjZEBAUgYy3zKxQZW6VKi7bqNFEVv3m`](https://explorer.solana.com/address/cTokenmWW8bLPjZEBAUgYy3zKxQZW6VKi7bqNFEVv3m) | Poseidon | |
 
 The two Light programs were added by hand and have no rank.
 
