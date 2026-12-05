@@ -4,7 +4,7 @@ A static scan of the most used programs on Solana mainnet for signature
 verification done inside the program, as opposed to by the runtime.
 
 Scan date: 2026-12-05. Programs scanned: 310. Programs with static evidence
-of an in-program signature check: 21. Of those, 15 were then read in source
+of an in-program signature check: 21. Of those, 16 were then read in source
 or in the deployed binary.
 
 - [Background](#background)
